@@ -2,6 +2,8 @@ package com.api.gerenciamento_financeiro.usuarios;
 
 import org.springframework.data.repository.CrudRepository;
 
-public interface UsuarioRepository extends CrudRepository<Usuario, Integer> {
+import java.util.List;
 
+public interface UsuarioRepository extends CrudRepository<Usuario, Integer> {
+    List<Usuario> findByNomeAndSenha(String nome, String senha);
 }
