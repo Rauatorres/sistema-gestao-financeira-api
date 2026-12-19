@@ -1,7 +1,9 @@
 package com.api.gerenciamento_financeiro.operacoes;
 
 import com.api.gerenciamento_financeiro.usuarios.Usuario;
+import com.api.gerenciamento_financeiro.usuarios.UsuarioDTO;
 import com.api.gerenciamento_financeiro.usuarios.UsuarioRepository;
+import com.api.gerenciamento_financeiro.usuarios.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -14,25 +16,21 @@ public class OperacaoService {
     private OperacaoRepository operacaoRepository;
 
     @Autowired
-    private UsuarioRepository usuarioRepository;
+    private UsuarioService usuarioService;
 
     public Iterable<Operacao> getOperacoes(){
         return operacaoRepository.findAll();
     }
 
-    public String addOperacao(Integer usuarioId, Integer valor) throws Exception {
-        Optional<Usuario> usuario = usuarioRepository.findById(usuarioId);
-
-        if(usuario.isEmpty()){
-            throw new Exception("O usuário não existe!");
-        }
+    public String addOperacao(String usuarioId, Integer valor) throws Exception {
+        Usuario usuario = usuarioService.getUsuarioInternal(usuarioId);
 
         LocalDateTime data = LocalDateTime.now();
 
         Operacao operacao = new Operacao();
         operacao.setValor(valor);
         operacao.setData(data);
-        operacao.setUsuario(usuario.get());
+        operacao.setUsuario(usuario);
 
         operacaoRepository.save(operacao);
 

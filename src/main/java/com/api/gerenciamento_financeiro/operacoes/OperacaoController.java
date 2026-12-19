@@ -11,7 +11,7 @@ public class OperacaoController {
     private OperacaoService operacaoService;
 
     @PostMapping
-    public @ResponseBody String addOperacao(@RequestParam Integer usuarioId, @RequestParam Integer valor) throws Exception {
+    public @ResponseBody String addOperacao(@RequestParam String usuarioId, @RequestParam Integer valor) throws Exception {
         return operacaoService.addOperacao(usuarioId, valor);
     }
 

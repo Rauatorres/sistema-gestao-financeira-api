@@ -26,13 +26,8 @@ public class UsuarioController {
         return usuarioService.login(nome, senha);
     }
 
-    @GetMapping
-    public @ResponseBody Iterable<Usuario> getUsuarios(){
-        return usuarioService.getUsuarios();
-    }
-
     @GetMapping("/{id}")
-    public @ResponseBody Usuario getUsuario(@PathVariable String id) throws Exception {
+    public @ResponseBody UsuarioDTO getUsuario(@PathVariable String id) throws Exception {
         return usuarioService.getUsuario(id);
     }
 }
