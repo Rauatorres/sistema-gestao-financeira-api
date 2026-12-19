@@ -3,7 +3,6 @@ package com.api.gerenciamento_financeiro.usuarios;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -18,16 +17,15 @@ public class UsuarioService {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
-    private PasswordEncoder passwordEncoder(){
-        return new BCryptPasswordEncoder();
-    }
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     public String cadastrar(String nome, String senha) throws UnsupportedEncodingException, NoSuchAlgorithmException {
         Usuario novoUsuario = new Usuario();
 
         novoUsuario.setNome(nome);
 
-        novoUsuario.setSenha(passwordEncoder().encode(senha));
+        novoUsuario.setSenha(passwordEncoder.encode(senha));
         usuarioRepository.save(novoUsuario);
 
         return "Usuário salvo com sucesso!";
@@ -42,7 +40,7 @@ public class UsuarioService {
 
         Usuario usuario = usuarioFindRes.getFirst();
 
-        boolean passwordMatches =  passwordEncoder().matches(senha, usuario.getSenha());
+        boolean passwordMatches =  passwordEncoder.matches(senha, usuario.getSenha());
 
         if(!passwordMatches){
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("erro", "Senha incorreta"));
