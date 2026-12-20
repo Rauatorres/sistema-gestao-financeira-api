@@ -1,5 +1,6 @@
 package com.api.gerenciamento_financeiro.usuarios;
 
+import com.api.gerenciamento_financeiro.core.exceptions.UsuarioNaoEncontradoException;
 import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioCadastroDTO;
 import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioDTO;
 import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioLoginDTO;
@@ -55,14 +56,8 @@ public class UsuarioService {
         return ResponseEntity.ok(new UsuarioDTO(usuario.getId(), usuario.getNome()));
     }
 
-    public UsuarioDTO getUsuario(String id) throws Exception {
-        Optional<Usuario> usuarioRes = usuarioRepository.findById(Integer.parseInt(id));
-
-        if(usuarioRes.isEmpty()){
-            throw new Exception("Usuário não encontrado!");
-        }
-
-        Usuario usuario = usuarioRes.get();
+    public UsuarioDTO getUsuario(Integer id) throws Exception {
+        Usuario usuario = usuarioRepository.findById(id).orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário não encontrado!"));
 
         return new UsuarioDTO(usuario.getId(), usuario.getNome());
     }

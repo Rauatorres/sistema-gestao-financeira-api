@@ -1,4 +1,4 @@
-package com.api.gerenciamento_financeiro.configs;
+package com.api.gerenciamento_financeiro.core.configs;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

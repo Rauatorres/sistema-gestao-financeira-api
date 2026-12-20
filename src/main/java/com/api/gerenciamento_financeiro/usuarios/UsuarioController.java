@@ -31,7 +31,7 @@ public class UsuarioController {
     }
 
     @GetMapping("/{id}")
-    public @ResponseBody UsuarioDTO getUsuario(@PathVariable String id) throws Exception {
+    public @ResponseBody UsuarioDTO getUsuario(@PathVariable Integer id) throws Exception {
         return usuarioService.getUsuario(id);
     }
 }
