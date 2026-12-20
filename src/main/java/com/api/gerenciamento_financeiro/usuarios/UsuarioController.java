@@ -21,7 +21,7 @@ public class UsuarioController {
     }
 
     @PostMapping("/cadastrar")
-    public String cadastrar(@Valid @RequestBody UsuarioCadastroDTO usuarioCadastroDTO) throws NoSuchAlgorithmException, UnsupportedEncodingException {
+    public ResponseEntity<?> cadastrar(@Valid @RequestBody UsuarioCadastroDTO usuarioCadastroDTO) throws NoSuchAlgorithmException, UnsupportedEncodingException {
         return usuarioService.cadastrar(usuarioCadastroDTO);
     }
 

@@ -26,14 +26,13 @@ public class UsuarioService {
     }
 
     public ResponseEntity<?> cadastrar(UsuarioCadastroDTO usuarioCadastroDTO) throws UnsupportedEncodingException, NoSuchAlgorithmException {
-        Usuario novoUsuario = new Usuario();
-
-        if(usuarioRepository.findByNome(novoUsuario.getNome()).isPresent()){
+        if(usuarioRepository.findByNome(usuarioCadastroDTO.nome()).isPresent()){
             throw new UsuarioJaCadastradoException("O nome de usuário já está em uso");
         }
 
-        novoUsuario.setNome(usuarioCadastroDTO.nome());
+        Usuario novoUsuario = new Usuario();
 
+        novoUsuario.setNome(usuarioCadastroDTO.nome());
         novoUsuario.setSenha(passwordEncoder.encode(usuarioCadastroDTO.senha()));
         usuarioRepository.save(novoUsuario);
 
