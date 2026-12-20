@@ -1,17 +1,20 @@
 package com.api.gerenciamento_financeiro.operacoes;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
-@Controller
+import java.math.BigDecimal;
+
+@RestController
 @RequestMapping(path = "operacao")
 public class OperacaoController {
-    @Autowired
-    private OperacaoService operacaoService;
+    private final OperacaoService operacaoService;
+
+    public OperacaoController(OperacaoService operacaoService){
+        this.operacaoService = operacaoService;
+    }
 
     @PostMapping
-    public @ResponseBody String addOperacao(@RequestParam String usuarioId, @RequestParam Integer valor) throws Exception {
+    public @ResponseBody String addOperacao(@RequestParam String usuarioId, @RequestParam BigDecimal valor) throws Exception {
         return operacaoService.addOperacao(usuarioId, valor);
     }
 

@@ -1,4 +1,4 @@
-package com.api.gerenciamento_financeiro.usuarios;
+package com.api.gerenciamento_financeiro.usuarios.dto;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

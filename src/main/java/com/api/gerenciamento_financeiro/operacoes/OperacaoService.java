@@ -1,14 +1,12 @@
 package com.api.gerenciamento_financeiro.operacoes;
 
 import com.api.gerenciamento_financeiro.usuarios.Usuario;
-import com.api.gerenciamento_financeiro.usuarios.UsuarioDTO;
-import com.api.gerenciamento_financeiro.usuarios.UsuarioRepository;
 import com.api.gerenciamento_financeiro.usuarios.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.Optional;
 
 @Service
 public class OperacaoService {
@@ -22,7 +20,7 @@ public class OperacaoService {
         return operacaoRepository.findAll();
     }
 
-    public String addOperacao(String usuarioId, Integer valor) throws Exception {
+    public String addOperacao(String usuarioId, BigDecimal valor) throws Exception {
         Usuario usuario = usuarioService.getUsuarioInternal(usuarioId);
 
         LocalDateTime data = LocalDateTime.now();

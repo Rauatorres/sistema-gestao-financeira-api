@@ -4,8 +4,8 @@ import com.api.gerenciamento_financeiro.usuarios.Usuario;
 import jakarta.persistence.*;
 import org.jspecify.annotations.Nullable;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
-import java.util.Date;
 
 @Entity
 public class Operacao {
@@ -13,31 +13,37 @@ public class Operacao {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private @Nullable Integer id;
 
-    private Integer valor;
-
-    private LocalDateTime data;
-
-    public Integer getValor() {
+    @Column(nullable = false, precision = 12, scale = 2)
+    private BigDecimal valor;
+    public BigDecimal getValor() {
         return valor;
     }
+    public void setValor(BigDecimal valor) {
+        this.valor = valor;
+    }
 
+    private LocalDateTime data;
     public LocalDateTime getData() {
         return data;
     }
-
     public void setData(LocalDateTime data) {
         this.data = data;
     }
 
-    public void setValor(Integer valor) {
-        this.valor = valor;
+    private String titulo;
+    public String getTitulo() {
+        return titulo;
+    }
+    public void setTitulo(String titulo) {
+        this.titulo = titulo;
     }
 
-
-    @ManyToOne(optional = false, cascade = CascadeType.ALL)
-    @JoinColumn(name = "usuario_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
-
+    public Usuario getUsuario() {
+        return usuario;
+    }
     public void setUsuario(Usuario usuario){
         this.usuario = usuario;
     }

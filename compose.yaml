@@ -3,7 +3,7 @@ services:
     image: 'postgres:latest'
     environment:
       - 'POSTGRES_DB=gestao_financeira'
-      - 'POSTGRES_PASSWORD=104253'
+      - 'POSTGRES_PASSWORD=${DB_PASSWORD}'
       - 'POSTGRES_USER=rauatorres'
     ports:
       - '5433:5432'

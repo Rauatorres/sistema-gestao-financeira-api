@@ -1,6 +1,8 @@
 package com.api.gerenciamento_financeiro.usuarios;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioCadastroDTO;
+import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioDTO;
+import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioLoginDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -14,11 +16,13 @@ import java.util.Optional;
 
 @Service
 public class UsuarioService {
-    @Autowired
-    private UsuarioRepository usuarioRepository;
+    private final UsuarioRepository usuarioRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
+        this.usuarioRepository = usuarioRepository;
+        this.passwordEncoder = passwordEncoder;
+    }
 
     public String cadastrar(UsuarioCadastroDTO usuarioCadastroDTO) throws UnsupportedEncodingException, NoSuchAlgorithmException {
         Usuario novoUsuario = new Usuario();
@@ -31,8 +35,8 @@ public class UsuarioService {
         return "Usuário salvo com sucesso!";
     }
 
-    public ResponseEntity<?> login(String nome, String senha) throws UnsupportedEncodingException, NoSuchAlgorithmException {
-        List<Usuario> usuarioFindRes = usuarioRepository.findByNome(nome);
+    public ResponseEntity<?> login(UsuarioLoginDTO usuarioReq) throws UnsupportedEncodingException, NoSuchAlgorithmException {
+        Optional<Usuario> usuarioFindRes = usuarioRepository.findByNome(usuarioReq.nome());
 
         ResponseEntity<?> validationError = ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("erro", "Usuário ou senha incorreto/inválido"));
 
@@ -40,9 +44,9 @@ public class UsuarioService {
             return validationError;
         }
 
-        Usuario usuario = usuarioFindRes.getFirst();
+        Usuario usuario = usuarioFindRes.get();
 
-        boolean passwordMatches =  passwordEncoder.matches(senha, usuario.getSenha());
+        boolean passwordMatches =  passwordEncoder.matches(usuarioReq.senha(), usuario.getSenha());
 
         if(!passwordMatches){
             return validationError;
