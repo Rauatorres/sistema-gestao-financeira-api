@@ -1,6 +1,8 @@
 package com.api.gerenciamento_financeiro.core.exceptions;
 
 import com.api.gerenciamento_financeiro.core.exceptions.dto.ErrorResponseDTO;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -11,6 +13,9 @@ import java.util.stream.Collectors;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+    private static final Logger logger =
+            LoggerFactory.getLogger(GlobalExceptionHandler.class);
+
     @ExceptionHandler(UsuarioNaoEncontradoException.class)
     public ResponseEntity<ErrorResponseDTO> handleUsuarioNaoEncontrado(UsuarioNaoEncontradoException exception){
         HttpStatus status = HttpStatus.NOT_FOUND;
@@ -48,6 +53,8 @@ public class GlobalExceptionHandler {
                 .stream()
                 .map(error -> error.getField() + ": " + error.getDefaultMessage())
                 .collect(Collectors.joining("; "));
+
+        logger.error("Erro interno no servidor", exception);
 
         return ResponseEntity.status(status).body(
                 new ErrorResponseDTO(

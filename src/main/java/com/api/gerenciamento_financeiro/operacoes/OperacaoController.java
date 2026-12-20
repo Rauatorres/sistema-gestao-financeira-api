@@ -17,7 +17,7 @@ public class OperacaoController {
     }
 
     @PostMapping
-    public String addOperacao(@Valid @RequestBody OperacaoCriarDTO operacaoCriarDTO) throws Exception {
+    public String addOperacao(@Valid @RequestBody OperacaoCriarDTO operacaoCriarDTO){
         return operacaoService.addOperacao(operacaoCriarDTO);
     }
 
