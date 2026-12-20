@@ -1,5 +1,6 @@
 package com.api.gerenciamento_financeiro.usuarios;
 
+import com.api.gerenciamento_financeiro.core.exceptions.UsuarioJaCadastradoException;
 import com.api.gerenciamento_financeiro.core.exceptions.UsuarioNaoEncontradoException;
 import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioCadastroDTO;
 import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioDTO;
@@ -11,7 +12,6 @@ import org.springframework.stereotype.Service;
 
 import java.io.UnsupportedEncodingException;
 import java.security.NoSuchAlgorithmException;
-import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -25,15 +25,19 @@ public class UsuarioService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public String cadastrar(UsuarioCadastroDTO usuarioCadastroDTO) throws UnsupportedEncodingException, NoSuchAlgorithmException {
+    public ResponseEntity<?> cadastrar(UsuarioCadastroDTO usuarioCadastroDTO) throws UnsupportedEncodingException, NoSuchAlgorithmException {
         Usuario novoUsuario = new Usuario();
+
+        if(usuarioRepository.findByNome(novoUsuario.getNome()).isPresent()){
+            throw new UsuarioJaCadastradoException("O nome de usuário já está em uso");
+        }
 
         novoUsuario.setNome(usuarioCadastroDTO.nome());
 
         novoUsuario.setSenha(passwordEncoder.encode(usuarioCadastroDTO.senha()));
         usuarioRepository.save(novoUsuario);
 
-        return "Usuário salvo com sucesso!";
+        return ResponseEntity.ok(Map.of("message", "Usuário salvo com sucesso!"));
     }
 
     public ResponseEntity<?> login(UsuarioLoginDTO usuarioReq) throws UnsupportedEncodingException, NoSuchAlgorithmException {
