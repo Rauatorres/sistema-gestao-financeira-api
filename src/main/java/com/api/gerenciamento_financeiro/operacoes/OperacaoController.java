@@ -5,7 +5,6 @@ import com.api.gerenciamento_financeiro.operacoes.dto.OperacaoDTO;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
-import java.math.BigDecimal;
 import java.util.List;
 
 @RestController

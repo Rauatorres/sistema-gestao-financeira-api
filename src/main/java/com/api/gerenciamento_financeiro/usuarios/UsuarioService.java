@@ -65,13 +65,9 @@ public class UsuarioService {
         return new UsuarioDTO(usuario.getId(), usuario.getNome());
     }
 
-    public Usuario getUsuarioInternal(String id) throws Exception{
-        Optional<Usuario> usuarioRes = usuarioRepository.findById(Integer.parseInt(id));
-
-        if(usuarioRes.isEmpty()){
-            throw new Exception("Usuário não encontrado!");
-        }
-
-        return usuarioRes.get();
+    public Usuario getUsuarioInternal(Integer id) throws Exception{
+        return usuarioRepository.findById(id).orElseThrow(
+                () -> new UsuarioNaoEncontradoException("Usuário não encontrado")
+        );
     }
 }
