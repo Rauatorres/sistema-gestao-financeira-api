@@ -21,17 +21,17 @@ public class UsuarioController {
     }
 
     @PostMapping("/cadastrar")
-    public @ResponseBody String cadastrar(@Valid @RequestBody UsuarioCadastroDTO usuarioCadastroDTO) throws NoSuchAlgorithmException, UnsupportedEncodingException {
+    public String cadastrar(@Valid @RequestBody UsuarioCadastroDTO usuarioCadastroDTO) throws NoSuchAlgorithmException, UnsupportedEncodingException {
         return usuarioService.cadastrar(usuarioCadastroDTO);
     }
 
     @PostMapping("/login")
-    public @ResponseBody ResponseEntity<?> login(@RequestBody UsuarioLoginDTO usuarioLoginDTO) throws Exception {
+    public ResponseEntity<?> login(@Valid @RequestBody UsuarioLoginDTO usuarioLoginDTO) throws UnsupportedEncodingException, NoSuchAlgorithmException {
         return usuarioService.login(usuarioLoginDTO);
     }
 
     @GetMapping("/{id}")
-    public @ResponseBody UsuarioDTO getUsuario(@PathVariable Integer id) throws Exception {
+    public UsuarioDTO getUsuario(@PathVariable Integer id) throws Exception {
         return usuarioService.getUsuario(id);
     }
 }
