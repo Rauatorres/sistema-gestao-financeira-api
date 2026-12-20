@@ -57,4 +57,17 @@ public class GlobalExceptionHandler {
                 )
         );
     }
+
+    @ExceptionHandler(Exception.class)
+    public ResponseEntity<ErrorResponseDTO> handleGenericException(
+            Exception exception
+    ){
+        HttpStatus status = HttpStatus.INTERNAL_SERVER_ERROR;
+
+        return ResponseEntity.status(status).body(new ErrorResponseDTO(
+                status.value(),
+                status.name(),
+                "Ocorreu um erro interno no servidor"
+        ));
+    }
 }
