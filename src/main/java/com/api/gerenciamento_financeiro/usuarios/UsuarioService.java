@@ -20,12 +20,12 @@ public class UsuarioService {
     @Autowired
     private PasswordEncoder passwordEncoder;
 
-    public String cadastrar(String nome, String senha) throws UnsupportedEncodingException, NoSuchAlgorithmException {
+    public String cadastrar(UsuarioCadastroDTO usuarioCadastroDTO) throws UnsupportedEncodingException, NoSuchAlgorithmException {
         Usuario novoUsuario = new Usuario();
 
-        novoUsuario.setNome(nome);
+        novoUsuario.setNome(usuarioCadastroDTO.nome());
 
-        novoUsuario.setSenha(passwordEncoder.encode(senha));
+        novoUsuario.setSenha(passwordEncoder.encode(usuarioCadastroDTO.senha()));
         usuarioRepository.save(novoUsuario);
 
         return "Usuário salvo com sucesso!";
@@ -34,8 +34,10 @@ public class UsuarioService {
     public ResponseEntity<?> login(String nome, String senha) throws UnsupportedEncodingException, NoSuchAlgorithmException {
         List<Usuario> usuarioFindRes = usuarioRepository.findByNome(nome);
 
+        ResponseEntity<?> validationError = ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("erro", "Usuário ou senha incorreto/inválido"));
+
         if(usuarioFindRes.isEmpty()){
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("erro", "Usuário não encontrado"));
+            return validationError;
         }
 
         Usuario usuario = usuarioFindRes.getFirst();
@@ -43,7 +45,7 @@ public class UsuarioService {
         boolean passwordMatches =  passwordEncoder.matches(senha, usuario.getSenha());
 
         if(!passwordMatches){
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("erro", "Senha incorreta"));
+            return validationError;
         }
 
         return ResponseEntity.ok(new UsuarioDTO(usuario.getId(), usuario.getNome()));
