@@ -1,6 +1,7 @@
 package com.api.gerenciamento_financeiro.operacoes;
 
 import com.api.gerenciamento_financeiro.operacoes.dto.OperacaoCriarDTO;
+import com.api.gerenciamento_financeiro.operacoes.dto.OperacaoDTO;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -21,8 +22,8 @@ public class OperacaoController {
     }
 
     @GetMapping("/usuario/{id}")
-    public List<Operacao> getOperacoesPorUsuario(@PathVariable String id){
-        return operacaoService.getOperacoesPorUsuario(Integer.parseInt(id));
+    public List<OperacaoDTO> getOperacoesPorUsuario(@PathVariable Integer id){
+        return operacaoService.getOperacoesPorUsuario(id);
     }
 
 }

@@ -1,6 +1,7 @@
 package com.api.gerenciamento_financeiro.operacoes;
 
 import com.api.gerenciamento_financeiro.operacoes.dto.OperacaoCriarDTO;
+import com.api.gerenciamento_financeiro.operacoes.dto.OperacaoDTO;
 import com.api.gerenciamento_financeiro.usuarios.Usuario;
 import com.api.gerenciamento_financeiro.usuarios.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,7 +38,12 @@ public class OperacaoService {
         return "Operação adicionada com sucesso!";
     }
 
-    public List<Operacao> getOperacoesPorUsuario(Integer usuarioId){
-        return operacaoRepository.findByUsuarioId(usuarioId);
+    public List<OperacaoDTO> getOperacoesPorUsuario(Integer usuarioId){
+        return operacaoRepository.findByUsuarioId(usuarioId).stream().map(operacao -> new OperacaoDTO(
+                operacao.getId(),
+                operacao.getTitulo(),
+                operacao.getValor(),
+                operacao.getData()
+        )).toList();
     }
 }

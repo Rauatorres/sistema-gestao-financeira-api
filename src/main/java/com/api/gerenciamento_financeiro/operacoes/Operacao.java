@@ -12,6 +12,9 @@ public class Operacao {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private @Nullable Integer id;
+    public @Nullable Integer getId() {
+        return id;
+    }
 
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal valor;
