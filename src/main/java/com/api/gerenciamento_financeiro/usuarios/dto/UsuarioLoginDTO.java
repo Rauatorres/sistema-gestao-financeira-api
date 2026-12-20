@@ -1,4 +1,11 @@
 package com.api.gerenciamento_financeiro.usuarios.dto;
 
-public record UsuarioLoginDTO(String nome, String senha) {
+import jakarta.validation.constraints.NotBlank;
+
+public record UsuarioLoginDTO(
+        @NotBlank
+        String nome,
+
+        @NotBlank
+        String senha) {
 }
