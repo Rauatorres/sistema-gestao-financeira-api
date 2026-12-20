@@ -2,10 +2,9 @@ package com.api.gerenciamento_financeiro.usuarios;
 
 import com.api.gerenciamento_financeiro.operacoes.Operacao;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 import org.jspecify.annotations.Nullable;
 
-import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,7 +14,7 @@ public class Usuario {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private @Nullable Integer id;
 
-    @NotNull
+    @NotBlank
     @Column(unique = true, nullable = false)
     private String nome;
 
