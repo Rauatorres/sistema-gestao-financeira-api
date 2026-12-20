@@ -1,8 +1,10 @@
 package com.api.gerenciamento_financeiro.operacoes;
 
+import com.api.gerenciamento_financeiro.operacoes.dto.OperacaoCriarDTO;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.util.List;
 
 @RestController
 @RequestMapping(path = "operacao")
@@ -14,12 +16,13 @@ public class OperacaoController {
     }
 
     @PostMapping
-    public @ResponseBody String addOperacao(@RequestParam String usuarioId, @RequestParam BigDecimal valor) throws Exception {
-        return operacaoService.addOperacao(usuarioId, valor);
+    public String addOperacao(@RequestBody OperacaoCriarDTO operacaoCriarDTO) throws Exception {
+        return operacaoService.addOperacao(operacaoCriarDTO);
     }
 
-    @GetMapping
-    public @ResponseBody Iterable<Operacao> getOperacoes(){
-        return operacaoService.getOperacoes();
+    @GetMapping("/usuario/{id}")
+    public List<Operacao> getOperacoesPorUsuario(@PathVariable String id){
+        return operacaoService.getOperacoesPorUsuario(Integer.parseInt(id));
     }
+
 }

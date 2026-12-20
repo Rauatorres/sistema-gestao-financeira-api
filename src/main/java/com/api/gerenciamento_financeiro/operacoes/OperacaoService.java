@@ -1,5 +1,6 @@
 package com.api.gerenciamento_financeiro.operacoes;
 
+import com.api.gerenciamento_financeiro.operacoes.dto.OperacaoCriarDTO;
 import com.api.gerenciamento_financeiro.usuarios.Usuario;
 import com.api.gerenciamento_financeiro.usuarios.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -7,31 +8,36 @@ import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class OperacaoService {
-    @Autowired
-    private OperacaoRepository operacaoRepository;
+    private final OperacaoRepository operacaoRepository;
 
-    @Autowired
-    private UsuarioService usuarioService;
+    private final UsuarioService usuarioService;
 
-    public Iterable<Operacao> getOperacoes(){
-        return operacaoRepository.findAll();
+    public OperacaoService(OperacaoRepository operacaoRepository, UsuarioService usuarioService){
+        this.operacaoRepository = operacaoRepository;
+        this.usuarioService = usuarioService;
     }
 
-    public String addOperacao(String usuarioId, BigDecimal valor) throws Exception {
-        Usuario usuario = usuarioService.getUsuarioInternal(usuarioId);
+    public String addOperacao(OperacaoCriarDTO operacaoCriarDTO) throws Exception {
+        Usuario usuario = usuarioService.getUsuarioInternal(operacaoCriarDTO.usuarioId());
 
         LocalDateTime data = LocalDateTime.now();
 
         Operacao operacao = new Operacao();
-        operacao.setValor(valor);
+        operacao.setValor(operacaoCriarDTO.valor());
+        operacao.setTitulo(operacaoCriarDTO.titulo());
         operacao.setData(data);
         operacao.setUsuario(usuario);
 
         operacaoRepository.save(operacao);
 
         return "Operação adicionada com sucesso!";
+    }
+
+    public List<Operacao> getOperacoesPorUsuario(Integer usuarioId){
+        return operacaoRepository.findByUsuarioId(usuarioId);
     }
 }
