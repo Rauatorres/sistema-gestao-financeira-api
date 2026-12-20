@@ -4,10 +4,8 @@ import com.api.gerenciamento_financeiro.operacoes.dto.OperacaoCriarDTO;
 import com.api.gerenciamento_financeiro.operacoes.dto.OperacaoDTO;
 import com.api.gerenciamento_financeiro.usuarios.Usuario;
 import com.api.gerenciamento_financeiro.usuarios.UsuarioService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -22,7 +20,7 @@ public class OperacaoService {
         this.usuarioService = usuarioService;
     }
 
-    public String addOperacao(OperacaoCriarDTO operacaoCriarDTO) throws Exception {
+    public String addOperacao(OperacaoCriarDTO operacaoCriarDTO) {
         Usuario usuario = usuarioService.getUsuarioInternal(operacaoCriarDTO.usuarioId());
 
         LocalDateTime data = LocalDateTime.now();

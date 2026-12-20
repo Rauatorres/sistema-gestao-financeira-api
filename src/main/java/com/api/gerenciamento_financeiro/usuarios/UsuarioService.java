@@ -10,8 +10,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
-import java.io.UnsupportedEncodingException;
-import java.security.NoSuchAlgorithmException;
 import java.util.Map;
 import java.util.Optional;
 
@@ -25,7 +23,7 @@ public class UsuarioService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    public ResponseEntity<?> cadastrar(UsuarioCadastroDTO usuarioCadastroDTO) throws UnsupportedEncodingException, NoSuchAlgorithmException {
+    public ResponseEntity<?> cadastrar(UsuarioCadastroDTO usuarioCadastroDTO) {
         if(usuarioRepository.findByNome(usuarioCadastroDTO.nome()).isPresent()){
             throw new UsuarioJaCadastradoException("O nome de usuário já está em uso");
         }
@@ -39,7 +37,7 @@ public class UsuarioService {
         return ResponseEntity.ok(Map.of("message", "Usuário salvo com sucesso!"));
     }
 
-    public ResponseEntity<?> login(UsuarioLoginDTO usuarioReq) throws UnsupportedEncodingException, NoSuchAlgorithmException {
+    public ResponseEntity<?> login(UsuarioLoginDTO usuarioReq) {
         Optional<Usuario> usuarioFindRes = usuarioRepository.findByNome(usuarioReq.nome());
 
         ResponseEntity<?> validationError = ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("erro", "Usuário ou senha incorreto/inválido"));
@@ -59,13 +57,15 @@ public class UsuarioService {
         return ResponseEntity.ok(new UsuarioDTO(usuario.getId(), usuario.getNome()));
     }
 
-    public UsuarioDTO getUsuario(Integer id) throws Exception {
-        Usuario usuario = usuarioRepository.findById(id).orElseThrow(() -> new UsuarioNaoEncontradoException("Usuário não encontrado!"));
+    public UsuarioDTO getUsuario(Integer id) {
+        Usuario usuario = usuarioRepository.findById(id).orElseThrow(
+                () -> new UsuarioNaoEncontradoException("Usuário não encontrado!")
+        );
 
         return new UsuarioDTO(usuario.getId(), usuario.getNome());
     }
 
-    public Usuario getUsuarioInternal(Integer id) throws Exception{
+    public Usuario getUsuarioInternal(Integer id) {
         return usuarioRepository.findById(id).orElseThrow(
                 () -> new UsuarioNaoEncontradoException("Usuário não encontrado")
         );
