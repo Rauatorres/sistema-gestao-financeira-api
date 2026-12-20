@@ -2,6 +2,7 @@ package com.api.gerenciamento_financeiro.operacoes;
 
 import com.api.gerenciamento_financeiro.operacoes.dto.OperacaoCriarDTO;
 import com.api.gerenciamento_financeiro.operacoes.dto.OperacaoDTO;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
@@ -17,7 +18,7 @@ public class OperacaoController {
     }
 
     @PostMapping
-    public String addOperacao(@RequestBody OperacaoCriarDTO operacaoCriarDTO) throws Exception {
+    public String addOperacao(@Valid @RequestBody OperacaoCriarDTO operacaoCriarDTO) throws Exception {
         return operacaoService.addOperacao(operacaoCriarDTO);
     }
 
