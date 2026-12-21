@@ -5,6 +5,8 @@ import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioDTO;
 import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioLoginDTO;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -26,8 +28,9 @@ public class UsuarioController {
         return usuarioService.login(usuarioLoginDTO);
     }
 
-    @GetMapping("/{id}")
-    public UsuarioDTO getUsuario(@PathVariable Integer id) {
+    @GetMapping("/me")
+    public UsuarioDTO getUsuario(@AuthenticationPrincipal Jwt jwt) {
+        Integer id = Integer.valueOf(jwt.getSubject());
         return usuarioService.getUsuario(id);
     }
 }

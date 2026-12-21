@@ -3,6 +3,8 @@ package com.api.gerenciamento_financeiro.operacoes;
 import com.api.gerenciamento_financeiro.operacoes.dto.OperacaoCriarDTO;
 import com.api.gerenciamento_financeiro.operacoes.dto.OperacaoDTO;
 import jakarta.validation.Valid;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -17,13 +19,17 @@ public class OperacaoController {
     }
 
     @PostMapping
-    public String addOperacao(@Valid @RequestBody OperacaoCriarDTO operacaoCriarDTO){
-        return operacaoService.addOperacao(operacaoCriarDTO);
+    public String addOperacao(
+            @Valid @RequestBody OperacaoCriarDTO operacaoCriarDTO,
+            @AuthenticationPrincipal Jwt jwt){
+        Integer usuarioId = Integer.valueOf(jwt.getSubject());
+        return operacaoService.addOperacao(operacaoCriarDTO, usuarioId);
     }
 
-    @GetMapping("/usuario/{id}")
-    public List<OperacaoDTO> getOperacoesPorUsuario(@PathVariable Integer id){
-        return operacaoService.getOperacoesPorUsuario(id);
+    @GetMapping
+    public List<OperacaoDTO> getOperacoesPorUsuario(@AuthenticationPrincipal Jwt jwt){
+        Integer usuarioId = Integer.valueOf(jwt.getSubject());
+        return operacaoService.getOperacoesPorUsuario(usuarioId);
     }
 
 }

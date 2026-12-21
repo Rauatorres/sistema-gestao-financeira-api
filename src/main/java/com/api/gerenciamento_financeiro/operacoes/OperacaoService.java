@@ -20,8 +20,8 @@ public class OperacaoService {
         this.usuarioService = usuarioService;
     }
 
-    public String addOperacao(OperacaoCriarDTO operacaoCriarDTO) {
-        Usuario usuario = usuarioService.getUsuarioInternal(operacaoCriarDTO.usuarioId());
+    public String addOperacao(OperacaoCriarDTO operacaoCriarDTO, Integer usuarioId) {
+        Usuario usuario = usuarioService.getUsuarioInternal(usuarioId);
 
         LocalDateTime data = LocalDateTime.now();
 

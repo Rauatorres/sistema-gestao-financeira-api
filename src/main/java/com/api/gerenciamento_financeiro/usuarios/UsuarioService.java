@@ -2,11 +2,16 @@ package com.api.gerenciamento_financeiro.usuarios;
 
 import com.api.gerenciamento_financeiro.core.exceptions.UsuarioJaCadastradoException;
 import com.api.gerenciamento_financeiro.core.exceptions.UsuarioNaoEncontradoException;
+import com.api.gerenciamento_financeiro.core.security.JwtService;
 import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioCadastroDTO;
 import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioDTO;
 import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioLoginDTO;
+import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioLoginResponseDTO;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -17,10 +22,14 @@ import java.util.Optional;
 public class UsuarioService {
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
+    private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
 
-    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder) {
+    public UsuarioService(UsuarioRepository usuarioRepository, PasswordEncoder passwordEncoder, AuthenticationManager authenticationManager, JwtService jwtService) {
         this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
+        this.authenticationManager = authenticationManager;
+        this.jwtService = jwtService;
     }
 
     public ResponseEntity<?> cadastrar(UsuarioCadastroDTO usuarioCadastroDTO) {
@@ -38,23 +47,27 @@ public class UsuarioService {
     }
 
     public ResponseEntity<?> login(UsuarioLoginDTO usuarioReq) {
-        Optional<Usuario> usuarioFindRes = usuarioRepository.findByNome(usuarioReq.nome());
+        Authentication authentication = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(
+                        usuarioReq.nome(),
+                        usuarioReq.senha()
+                )
+        );
 
-        ResponseEntity<?> validationError = ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("erro", "Usuário ou senha incorreto/inválido"));
+        Usuario usuario = usuarioRepository.findByNome(authentication.getName()).orElseThrow(
+                () -> new UsuarioNaoEncontradoException("Usuário não encontrado")
+        );
 
-        if(usuarioFindRes.isEmpty()){
-            return validationError;
-        }
+        String accessToken = jwtService.generateToken(usuario.getId());
 
-        Usuario usuario = usuarioFindRes.get();
+        UsuarioLoginResponseDTO response = new UsuarioLoginResponseDTO(
+                new UsuarioDTO(usuario.getId(), usuario.getNome()),
+                accessToken,
+                "Bearer"
+        );
 
-        boolean passwordMatches =  passwordEncoder.matches(usuarioReq.senha(), usuario.getSenha());
+        return ResponseEntity.ok(response);
 
-        if(!passwordMatches){
-            return validationError;
-        }
-
-        return ResponseEntity.ok(new UsuarioDTO(usuario.getId(), usuario.getNome()));
     }
 
     public UsuarioDTO getUsuario(Integer id) {

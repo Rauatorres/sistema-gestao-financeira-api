@@ -12,9 +12,6 @@ public record OperacaoCriarDTO(
         @NotNull
         @DecimalMin("0.01")
         @Digits(integer = 10, fraction = 2)
-        BigDecimal valor,
-
-        @NotNull
-        Integer usuarioId
+        BigDecimal valor
 ) {
 }
