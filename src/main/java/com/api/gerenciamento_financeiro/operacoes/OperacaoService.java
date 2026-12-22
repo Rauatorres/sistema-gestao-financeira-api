@@ -1,10 +1,11 @@
 package com.api.gerenciamento_financeiro.operacoes;
 
-import com.api.gerenciamento_financeiro.core.exceptions.AcaoNaoAutorizadaException;
+import com.api.gerenciamento_financeiro.core.exceptions.OperacaoEditarInvalidaException;
 import com.api.gerenciamento_financeiro.core.exceptions.OperacaoNaoEncontradaException;
 import com.api.gerenciamento_financeiro.operacoes.dto.*;
 import com.api.gerenciamento_financeiro.usuarios.Usuario;
 import com.api.gerenciamento_financeiro.usuarios.UsuarioService;
+import jakarta.transaction.Transactional;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
@@ -46,6 +47,7 @@ public class OperacaoService {
         ));
     }
 
+    @Transactional
     public List<OperacaoDTO> getOperacoesPorUsuario(Integer usuarioId){
         return operacaoRepository.findByUsuarioId(usuarioId).stream().map(operacao -> new OperacaoDTO(
                 operacao.getId(),
@@ -57,7 +59,7 @@ public class OperacaoService {
 
     public ResponseEntity<?> deleteOperacao(Integer operacaoId, Integer usuarioId){
         Operacao operacao = operacaoRepository.findByUsuarioIdAndId(usuarioId, operacaoId).orElseThrow(
-                () -> new AcaoNaoAutorizadaException("A operação não existe no banco de dados do usuário")
+                () -> new OperacaoNaoEncontradaException("A operação não existe no banco de dados do usuário")
         );
 
         String titulo = operacao.getTitulo();
@@ -71,18 +73,23 @@ public class OperacaoService {
         ));
     }
 
+    @Transactional
     public ResponseEntity<?> updateOperacao(Integer operacaoId, Integer usuarioId, OperacaoEditarDTO operacaoEditarDTO){
         Operacao operacao = operacaoRepository.findByUsuarioIdAndId(usuarioId, operacaoId).orElseThrow(
-                () -> new AcaoNaoAutorizadaException("A operação não existe no banco de dados do usuário")
+                () -> new OperacaoNaoEncontradaException("A operação não existe no banco de dados do usuário")
         );
 
 
         if(operacaoEditarDTO.titulo() != null && !operacaoEditarDTO.titulo().isBlank()){
-            operacao.setTitulo(operacaoEditarDTO.titulo());
+            operacao.setTitulo(operacaoEditarDTO.titulo().trim());
         }
 
         if(operacaoEditarDTO.valor() != null){
             operacao.setValor(operacaoEditarDTO.valor());
+        }
+
+        if((operacaoEditarDTO.titulo() == null || operacaoEditarDTO.titulo().isBlank()) && operacaoEditarDTO.valor() == null){
+            throw new OperacaoEditarInvalidaException("A operação não pode ter apenas parâmetros nulos");
         }
 
         operacaoRepository.save(operacao);

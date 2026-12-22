@@ -47,7 +47,7 @@ public class OperacaoController {
     public ResponseEntity<?> updateOperacao(
             @PathVariable Integer id,
             @AuthenticationPrincipal Jwt jwt,
-            @RequestBody OperacaoEditarDTO operacaoEditarDTO
+            @Valid @RequestBody OperacaoEditarDTO operacaoEditarDTO
             ){
         Integer usuarioId = Integer.valueOf(jwt.getSubject());
         return operacaoService.updateOperacao(id, usuarioId, operacaoEditarDTO);

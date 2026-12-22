@@ -50,20 +50,20 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(status).body(
                 new ErrorResponseDTO(
                         status.value(),
-                        "NOT FOUND",
+                        status.name(),
                         exception.getMessage()
                 )
         );
     }
 
-    @ExceptionHandler(AcaoNaoAutorizadaException.class)
-    public ResponseEntity<ErrorResponseDTO> handleAcaoNaoAutorizada(AcaoNaoAutorizadaException exception){
-        HttpStatus status = HttpStatus.UNAUTHORIZED;
+    @ExceptionHandler(OperacaoEditarInvalidaException.class)
+    public ResponseEntity<ErrorResponseDTO> handleOperacaoEditarInvalida(OperacaoEditarInvalidaException exception){
+        HttpStatus status = HttpStatus.BAD_REQUEST;
 
-        return  ResponseEntity.status(status).body(
+        return ResponseEntity.status(status).body(
                 new ErrorResponseDTO(
                         status.value(),
-                        "UNAUTHORIZED",
+                        status.name(),
                         exception.getMessage()
                 )
         );
