@@ -23,6 +23,7 @@ public class OperacaoService {
         this.usuarioService = usuarioService;
     }
 
+    @Transactional
     public ResponseEntity<?> addOperacao(OperacaoCriarDTO operacaoCriarDTO, Integer usuarioId) {
         Usuario usuario = usuarioService.getUsuarioInternal(usuarioId);
 
@@ -57,6 +58,7 @@ public class OperacaoService {
         )).toList();
     }
 
+    @Transactional
     public ResponseEntity<?> deleteOperacao(Integer operacaoId, Integer usuarioId){
         Operacao operacao = operacaoRepository.findByUsuarioIdAndId(usuarioId, operacaoId).orElseThrow(
                 () -> new OperacaoNaoEncontradaException("A operação não existe no banco de dados do usuário")
@@ -87,7 +89,7 @@ public class OperacaoService {
             );
         }
 
-        if((operacaoEditarDTO.titulo() == null || operacaoEditarDTO.titulo().isBlank()) && operacaoEditarDTO.valor() == null){
+        if(operacaoEditarDTO.titulo() == null && operacaoEditarDTO.valor() == null){
             throw new OperacaoEditarInvalidaException("Pelomenos um campo deve ser informado");
         }
 
@@ -98,8 +100,6 @@ public class OperacaoService {
         if(operacaoEditarDTO.valor() != null){
             operacao.setValor(operacaoEditarDTO.valor());
         }
-
-
 
         operacaoRepository.save(operacao);
 
