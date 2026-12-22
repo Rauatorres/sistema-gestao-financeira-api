@@ -80,6 +80,17 @@ public class OperacaoService {
         );
 
 
+        if (operacaoEditarDTO.titulo() != null
+                && operacaoEditarDTO.titulo().isBlank()) {
+            throw new OperacaoEditarInvalidaException(
+                    "O título não pode estar vazio"
+            );
+        }
+
+        if((operacaoEditarDTO.titulo() == null || operacaoEditarDTO.titulo().isBlank()) && operacaoEditarDTO.valor() == null){
+            throw new OperacaoEditarInvalidaException("Pelomenos um campo deve ser informado");
+        }
+
         if(operacaoEditarDTO.titulo() != null && !operacaoEditarDTO.titulo().isBlank()){
             operacao.setTitulo(operacaoEditarDTO.titulo().trim());
         }
@@ -88,9 +99,7 @@ public class OperacaoService {
             operacao.setValor(operacaoEditarDTO.valor());
         }
 
-        if((operacaoEditarDTO.titulo() == null || operacaoEditarDTO.titulo().isBlank()) && operacaoEditarDTO.valor() == null){
-            throw new OperacaoEditarInvalidaException("A operação não pode ter apenas parâmetros nulos");
-        }
+
 
         operacaoRepository.save(operacao);
 
