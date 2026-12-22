@@ -43,6 +43,32 @@ public class GlobalExceptionHandler {
         );
     }
 
+    @ExceptionHandler(OperacaoNaoEncontradaException.class)
+    public ResponseEntity<ErrorResponseDTO> handleOperacaoNaoEncontrada(OperacaoNaoEncontradaException exception){
+        HttpStatus status = HttpStatus.NOT_FOUND;
+
+        return ResponseEntity.status(status).body(
+                new ErrorResponseDTO(
+                        status.value(),
+                        "NOT FOUND",
+                        exception.getMessage()
+                )
+        );
+    }
+
+    @ExceptionHandler(AcaoNaoAutorizadaException.class)
+    public ResponseEntity<ErrorResponseDTO> handleAcaoNaoAutorizada(AcaoNaoAutorizadaException exception){
+        HttpStatus status = HttpStatus.UNAUTHORIZED;
+
+        return  ResponseEntity.status(status).body(
+                new ErrorResponseDTO(
+                        status.value(),
+                        "UNAUTHORIZED",
+                        exception.getMessage()
+                )
+        );
+    }
+
     @ExceptionHandler(BadCredentialsException.class)
     public ResponseEntity<ErrorResponseDTO> handleBadCredentials(){
         HttpStatus status = HttpStatus.UNAUTHORIZED;

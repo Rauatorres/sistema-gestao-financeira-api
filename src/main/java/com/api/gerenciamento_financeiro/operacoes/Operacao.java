@@ -2,6 +2,7 @@ package com.api.gerenciamento_financeiro.operacoes;
 
 import com.api.gerenciamento_financeiro.usuarios.Usuario;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import org.jspecify.annotations.Nullable;
 
 import java.math.BigDecimal;
@@ -16,6 +17,7 @@ public class Operacao {
         return id;
     }
 
+    @NotNull
     @Column(nullable = false, precision = 12, scale = 2)
     private BigDecimal valor;
     public BigDecimal getValor() {
@@ -33,6 +35,7 @@ public class Operacao {
         this.data = data;
     }
 
+    @Column(nullable = false)
     private String titulo;
     public String getTitulo() {
         return titulo;
