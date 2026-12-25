@@ -69,7 +69,7 @@ public class OperacaoService {
         operacaoRepository.delete(operacao);
 
         return ResponseEntity.ok(new OperacaoDeletarResponseDTO(
-                "Operação deletada com sucesso!",
+                "Operação removida com sucesso!",
                 operacaoId,
                 titulo
         ));

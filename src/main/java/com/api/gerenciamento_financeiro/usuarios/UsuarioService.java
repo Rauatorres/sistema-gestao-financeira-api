@@ -7,7 +7,9 @@ import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioCadastroDTO;
 import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioDTO;
 import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioLoginDTO;
 import com.api.gerenciamento_financeiro.usuarios.dto.UsuarioLoginResponseDTO;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseCookie;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -15,6 +17,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;
 
@@ -60,13 +63,19 @@ public class UsuarioService {
 
         String accessToken = jwtService.generateToken(usuario.getId());
 
+        ResponseCookie cookie = ResponseCookie.from("token", accessToken)
+                .httpOnly(true)
+                .secure(false)
+                .path("/")
+                .maxAge(Duration.ofMinutes(30))
+                .sameSite("Strict")
+                .build();
+
         UsuarioLoginResponseDTO response = new UsuarioLoginResponseDTO(
-                new UsuarioDTO(usuario.getId(), usuario.getNome()),
-                accessToken,
-                "Bearer"
+                new UsuarioDTO(usuario.getId(), usuario.getNome())
         );
 
-        return ResponseEntity.ok(response);
+        return ResponseEntity.ok().header(HttpHeaders.SET_COOKIE, cookie.toString()).body(response);
 
     }
 
